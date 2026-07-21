@@ -1,0 +1,24 @@
+# Build output
+build/
+
+# ESP-IDF generated
+sdkconfig.old
+
+# VS Code
+.vscode/
+
+# clangd
+.clangd
+
+# Dev Containers
+.devcontainer/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Temporary files
+*.swp
