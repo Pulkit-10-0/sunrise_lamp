@@ -13,8 +13,8 @@
 #define YELLOW_LED_PIN GPIO_NUM_10
 
 
-#define PWM_FREQ       5000
-#define PWM_RESOLUTION LEDC_TIMER_12_BIT
+#define PWM_FREQ       20000
+#define PWM_RESOLUTION LEDC_TIMER_11_BIT
 
 #define WHITE_CHANNEL  LEDC_CHANNEL_0
 #define YELLOW_CHANNEL LEDC_CHANNEL_1
@@ -53,6 +53,11 @@ static void configurePWMChannel(gpio_num_t gpio, ledc_channel_t channel)
 
 static void setBrightness(ledc_channel_t channel, uint16_t duty)
 {
+    if (duty > PWM_MAX_DUTY)
+    {
+        duty = PWM_MAX_DUTY;
+    }
+
     ESP_ERROR_CHECK(
         ledc_set_duty(
             PWM_MODE,

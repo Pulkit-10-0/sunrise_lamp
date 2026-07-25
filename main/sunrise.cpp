@@ -8,7 +8,7 @@
 
 void sunrisePWM(uint32_t durationMs)
 {
-    const uint16_t maxPWM = 4095;
+    const uint16_t maxPWM = PWM_MAX_DUTY;
     const uint16_t steps = 1000;
     const float k = 1.5f;
 
@@ -28,7 +28,7 @@ void sunrisePWM(uint32_t durationMs)
             )
         );
 
-        setWhiteBrightness(pwm);
+        setWhiteBrightness(pwm);    
         setYellowBrightness(pwm);
 
         vTaskDelay(pdMS_TO_TICKS(delayPerStep));
