@@ -2,7 +2,7 @@
 
 #include <stdint.h>
 
-#define PWM_RESOLUTION_BITS 11
+#define PWM_RESOLUTION_BITS 10
 
 #define PWM_MAX_DUTY ((1U << PWM_RESOLUTION_BITS) - 1)
 
